@@ -266,9 +266,10 @@
             <a href="https://github.com/m-alshamy" target="_blank" rel="noopener" class="btn btn-primary">
                 حساب GitHub
             </a>
-            <a id="blog-btn" href="#" target="_blank" rel="noopener" class="btn btn-secondary" style="display: none;">
-                الموقع / المدونة
-            </a>
+<a href="https://elshamy.tech" target="_blank" rel="noopener" class="btn btn-secondary">
+    المدونة
+</a>
+
         </div>
     </header>
 
@@ -303,12 +304,6 @@
             if (user.bio) document.getElementById('bio').textContent = user.bio;
             document.getElementById('repos-count').textContent = user.public_repos ?? 0;
             document.getElementById('followers-count').textContent = user.followers ?? 0;
-
-            if (user.blog) {
-                const blogBtn = document.getElementById('blog-btn');
-                blogBtn.href = user.blog.startsWith('http') ? user.blog : `https://${user.blog}`;
-                blogBtn.style.display = 'inline-flex';
-            }
 
             // 2. جلب المستودعات (المشاريع)
             const reposRes = await fetch(`https://api.github.com/users/${USERNAME}/repos?sort=updated&per_page=30`);
